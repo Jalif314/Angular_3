@@ -1,0 +1,148 @@
+<div class="user-management-container">
+  <!-- Encabezado -->
+  <div class="header">
+    <h2>Gestión Institucional</h2>
+  </div>
+
+  <!-- Botón Volver (arriba a la izquierda) -->
+  <button type="button" class="boton-volver-adm" routerLink="/soy-adm">
+    <i class="fa fa-arrow-left"></i>
+    Volver
+  </button>
+
+  <!-- Botón Agregar Nueva Materia (arriba a la izquierda, como "Nuevo Usuario") -->
+  <button class="btn-new-user" (click)="addMateria()">
+    <i class="fa fa-plus"></i> Nueva Materia
+  </button>
+
+  <!-- Filtros por año -->
+  <div class="role-filters">
+    <h3>Filtrar materias por año</h3>
+    <div class="filter-buttons">
+      <button
+        class="role-btn"
+        [class.active]="anioFilter === null"
+        (click)="setAnioFilter(null)"
+      >
+        Todos
+      </button>
+      <button
+        *ngFor="let anio of aniosUnicos"
+        class="role-btn"
+        [class.active]="anioFilter === anio"
+        (click)="setAnioFilter(anio)"
+      >
+        {{ anio }}°
+      </button>
+    </div>
+  </div>
+
+  <!-- Tabla de Materias -->
+  <div class="table-wrapper">
+    <table class="user-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Carrera ID</th>
+          <th>Turno ID</th>
+          <th>Año</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let materia of materiasFiltradas">
+          <td>{{ materia.id }}</td>
+          <td>{{ materia.nombre }}</td>
+          <td>{{ materia.carrera_id }}</td>
+          <td>{{ materia.turno_id }}</td>
+          <td>{{ materia.anio }}</td>
+          <td class="actions">
+            <button 
+              class="btn-edit" 
+              (click)="editMateria(materia)" 
+              title="Editar materia {{ materia.nombre }}"
+              aria-label="Editar materia {{ materia.nombre }}"
+            >
+              <i class="fa fa-pencil-alt"></i> Editar
+            </button>
+            <button 
+              class="btn-delete" 
+              (click)="deleteMateria(materia.id)" 
+              title="Eliminar materia {{ materia.nombre }}"
+              aria-label="Eliminar materia {{ materia.nombre }}"
+            >
+              <i class="fa fa-trash-alt"></i> Eliminar
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="materiasFiltradas.length === 0">
+          <td colspan="6" class="no-data">No se encontraron materias.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Botón Agregar Nueva Materia (abajo de la tabla, centrado y llamativo) -->
+  <div class="footer-actions">
+    <button class="btn-add-large" (click)="addMateria()">
+      <i class="fa fa-plus-circle"></i> Agregar Nueva Materia
+    </button>
+  </div>
+
+  <!-- Modal Materia (no cambia) -->
+  <div class="modal-overlay" *ngIf="showMateriaModal" (click)="closeMateriaModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ editingMateria ? 'Editar Materia' : 'Agregar Nueva Materia' }}</h3>
+        <span class="modal-close" (click)="closeMateriaModal()">&times;</span>
+      </div>
+      <div class="modal-body">
+        <form (ngSubmit)="saveMateria()">
+          <div class="form-group">
+            <label for="materiaNombre">Nombre:</label>
+            <input type="text" id="materiaNombre" name="nombre" [(ngModel)]="newMateria.nombre" required />
+          </div>
+          <div class="form-group">
+            <label for="carreraId">Carrera ID:</label>
+            <input type="number" id="carreraId" name="carrera_id" [(ngModel)]="newMateria.carrera_id" required />
+          </div>
+          <div class="form-group">
+            <label for="turnoId">Turno ID:</label>
+            <input type="number" id="turnoId" name="turno_id" [(ngModel)]="newMateria.turno_id" required />
+          </div>
+          <div class="form-group">
+            <label for="anio">Año:</label>
+            <input type="number" id="anio" name="anio" [(ngModel)]="newMateria.anio" required />
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn-save">{{ editingMateria ? 'Actualizar' : 'Guardar' }}</button>
+            <button type="button" class="btn-cancel" (click)="closeMateriaModal()">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Turno (no cambia) -->
+  <div class="modal-overlay" *ngIf="showTurnoModal" (click)="closeTurnoModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ editingTurno ? 'Editar Turno' : 'Agregar Nuevo Turno' }}</h3>
+        <span class="modal-close" (click)="closeTurnoModal()">&times;</span>
+      </div>
+      <div class="modal-body">
+        <form (ngSubmit)="saveTurno()">
+          <div class="form-group">
+            <label for="turnoNombre">Nombre:</label>
+            <input type="text" id="turnoNombre" name="nombre" [(ngModel)]="newTurno.nombre" required />
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn-save">{{ editingTurno ? 'Actualizar' : 'Guardar' }}</button>
+            <button type="button" class="btn-cancel" (click)="closeTurnoModal()">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

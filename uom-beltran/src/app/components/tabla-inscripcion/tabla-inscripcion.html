@@ -1,0 +1,58 @@
+<div class="user-management-container">
+  <!-- Encabezado -->
+  <div class="header">
+    <h2>Gestión de Inscripciones</h2>
+  </div>
+
+  <!-- Botón Volver -->
+  <button type="button" class="boton-volver-adm" routerLink="/soy-adm">
+    <i class="fa fa-arrow-left"></i>
+    Volver
+  </button>
+
+  <!-- Filtro por fecha -->
+  <div class="filter-section">
+    <h3>Filtrar por fecha</h3>
+    <div class="filter-input">
+      <input
+        type="date"
+        [(ngModel)]="fechaFiltro"
+        placeholder="Seleccionar fecha"
+      />
+      <button class="btn-clear-filter" (click)="clearFilter()">
+        <i class="fa fa-times"></i> Limpiar
+      </button>
+    </div>
+  </div>
+
+  <!-- Tabla de Inscripciones -->
+  <div class="table-wrapper">
+    <table class="user-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Alumno ID</th>
+          <th>Materia ID</th>
+          <th>Fecha de Inscripción</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let inscripcion of inscripcionesFiltradas">
+          <td>{{ inscripcion.id }}</td>
+          <td>{{ inscripcion.alumno_id }}</td>
+          <td>{{ inscripcion.materia_id }}</td>
+          <td>{{ inscripcion.fecha_inscripcion }}</td>
+          <td>
+            <span class="status-badge" [class.status-badge.active]="inscripcion.estado === 'activo'" [class.status-badge.inactive]="inscripcion.estado !== 'activo'">
+              {{ inscripcion.estado }}
+            </span>
+          </td>
+        </tr>
+        <tr *ngIf="inscripcionesFiltradas.length === 0">
+          <td colspan="5" class="no-data">No se encontraron inscripciones.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,172 @@
+/* Estilos generales (sin cambios) */
+.contenedor-principal {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #efefef;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.encabezado {
+  background: linear-gradient(135deg, #4b6cb7, #182848 100%);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 25px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo img {
+  height: 60px;
+  object-fit: contain;
+  background-color: white;
+  border-radius: 4px;
+}
+
+.texto-logo h1 {
+  font-size: 16px;
+  margin: 0;
+}
+.texto-logo p {
+  font-size: 12px;
+  margin: 0;
+  opacity: 0.8;
+}
+
+.busqueda {
+  display: flex;
+  align-items: center;
+}
+.busqueda input {
+  border-radius: 25px;
+  border: none;
+  padding: 8px 15px;
+  outline: none;
+}
+.busqueda button {
+  background: none;
+  border: none;
+  color: white;
+  margin-left: 5px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.usuario {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.usuario img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+/* ===== SOLO CAMBIAMOS ESTO ===== */
+
+.contenido {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 20px;
+}
+
+.grid-botones {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 50px;
+  justify-items: center;
+}
+
+.boton {
+  text-align: center;
+}
+
+.circulo {
+  background-color: white;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.circulo:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* Íconos SVG dentro del círculo */
+.circulo svg {
+  width: 60px;
+  height: 60px;
+  fill: #006d84;
+  transition: fill 0.3s ease;
+}
+
+.circulo:hover svg {
+  fill: #005a6a;
+}
+
+.boton p {
+  font-weight: bold;
+  color: #222;
+  margin-top: 10px;
+  font-size: 1.1rem;
+}
+
+/* Botón circular inferior derecho */
+.boton-volver {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0044ff, #183d48);
+  border: none;
+  box-shadow: 0 4px 12px rgba(24, 40, 72, 0.4);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+  z-index: 1000;
+  color: white;
+}
+
+.boton-volver i {
+  color: white;
+  font-size: 20px;
+}
+
+.boton-volver:hover {
+  transform: scale(1.1) translateY(-2px);
+  box-shadow: 0 6px 16px rgba(24, 40, 72, 0.5);
+}
+
+.boton-volver:active {
+  transform: scale(1) translateY(0);
+}
+.circulo svg {
+  fill: #0044ff;
+  filter: drop-shadow(0 0 4px rgba(0, 247, 255, 0.5));
+}
+
+.circulo:hover svg {
+  fill: #001aff;
+  filter: drop-shadow(0 0 8px rgba(0, 81, 255, 0.8));
+}

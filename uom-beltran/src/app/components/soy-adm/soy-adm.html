@@ -1,0 +1,78 @@
+<!-- Contenedor general -->
+<div class="contenedor-principal">
+
+  <!-- Encabezado (sin cambios) -->
+  <header class="encabezado">
+    <div class="logo">
+      <img src="assets/logo.png" alt="Logo Instituto">
+      <div class="texto-logo">
+        <h1>INSTITUTO TECNOLÓGICO BELTRÁN</h1>
+        <p>Centro de Tecnología e Innovación</p>
+      </div>
+    </div>
+
+    <div class="busqueda">
+      <input type="text" placeholder="Buscar...">
+      <button><i class="fa fa-search"></i></button>
+    </div>
+
+    <div class="usuario">
+      <img src="assets/user.jpg" alt="Foto usuario">
+      <span>Juan Pérez</span>
+    </div>
+  </header>
+
+  <!-- Cuerpo principal -->
+  <main class="contenido">
+    <div class="grid-botones">
+      
+      <!-- Botón QR -->
+      <div class="boton" routerLink="/qr">
+        <div class="circulo">
+          <!-- Reemplazamos la imagen por SVG -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L9 14.17l6.59-6.59L17 9l-8 8z"/>
+          </svg>
+        </div>
+        <p>QR</p>
+      </div>
+
+      <!-- Botón Usuarios -->
+      <div class="boton" routerLink="/usuarios">
+        <div class="circulo">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+          </svg>
+        </div>
+        <p>Usuarios</p>
+      </div>
+
+      <!-- Botón Inscripciones -->
+      <div class="boton" routerLink="/tabla-inscripcion">
+        <div class="circulo">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M9 16h6v-6h-6v6zm-2-5h10V9H7v2zm-2 12h14V5H5v16zm12-18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+          </svg>
+        </div>
+        <p>Inscripciones</p>
+      </div>
+
+      <!-- Botón Institucional -->
+      <div class="boton" routerLink="/institucional">
+        <div class="circulo">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            <path d="M19 9h-4V3H9v6H5l7 7 7-7z"/>
+          </svg>
+        </div>
+        <p>Institucional</p>
+      </div>
+    </div>
+
+    <!-- Botón Salir -->
+    <button class="boton-volver" routerLink="/inicio">
+      <i class="fa fa-arrow-left"></i>
+      Salir
+    </button>
+  </main>
+</div>

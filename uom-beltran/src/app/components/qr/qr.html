@@ -1,0 +1,26 @@
+<div class="qr-container">
+  <h1>Acerque el QR al lector</h1>
+
+  <!-- QR Code -->
+  <div class="qr-wrapper">
+    <qrcode
+      [qrdata]="qrValue"
+      [width]="280"
+      [colorDark]="'#007B8D'"
+      [colorLight]="'#ffffff'">
+    </qrcode>
+  </div>
+
+  <!-- Contador con animación -->
+  <div class="counter-box">
+    <span class="counter-label">El QR se renovará en</span>
+    <span class="counter-value">{{ tiempoRestante }}</span>
+    <span class="counter-label">segundos</span>
+  </div>
+
+ <!-- Botón Volver dinámico -->
+<button class="btn-volver" [routerLink]="rutaVolver">
+  <i class="fa fa-arrow-left"></i>
+   Volver
+</button>
+</div>

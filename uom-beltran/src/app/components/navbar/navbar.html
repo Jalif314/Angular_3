@@ -1,0 +1,19 @@
+
+<!-- Navbar principal -->
+<nav class="navbar" >
+  <!-- Título o logo -->
+  <h1 class="logo">UOM Beltrán</h1>
+
+  <!-- Menú de navegación -->
+  <ul class="menu">
+    <!-- Cada enlace usa routerLink para navegar entre componentes -->
+    <!-- Todos se relacionan con las rutas definidas en app.routes.ts -->
+    <li><a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a></li>
+    <li><a routerLink="/scaner" routerLinkActive="activo">Scaner</a></li>
+    <li><a routerLink="/soy-adm" routerLinkActive="activo">ADM</a>
+    <li><a routerLink="/iniciar-sesion" routerLinkActive="activo">Iniciar Sesión</a></li>
+    <li><a routerLink="/contacto" routerLinkActive="activo">Contacto</a></li>
+    <li><a routerLink="/usuario-alumno"routerLinkActive="activo">usuario-alumno</a></li>
+     <li><a routerLink="/crear-cuenta" routerLinkActive="activo">Crear Cuenta</a></li>
+</ul>
+</nav>

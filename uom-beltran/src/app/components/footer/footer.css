@@ -1,0 +1,49 @@
+ .pie {
+  background-color: #283646;
+  color: white;
+  padding: 20px 0;
+  font-family: "Georgia", sans-serif;
+  font-size: 14px;
+}
+
+.contenido {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  max-width: 1000px;
+  margin: auto;
+}
+
+
+.pizq, .pder {
+  flex: 1 1 300px;
+  margin: 10px;
+}
+
+.pizq h3, .pder h3 {
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.pizq p {
+  margin: 5px 0;
+}
+
+
+
+.pder p {
+  margin: 8px 0;
+}
+ 
+.social a {
+  color: white;
+  font-size: 16px;
+  margin-right: 10px;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.social a:hover {
+  color: #00bcd4;
+}

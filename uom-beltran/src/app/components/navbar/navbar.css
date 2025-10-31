@@ -1,0 +1,42 @@
+/* Estilo general del navbar */
+.navbar {
+  background-color: #003366;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 30px;
+}
+
+/* Logo o título */
+.logo {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+/* Lista de enlaces */
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+}
+
+/* Enlaces */
+.menu a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+/* Efecto hover */
+.menu a:hover {
+  color: #ffd700;
+}
+
+/* Enlace activo */
+.menu a.activo {
+  border-bottom: 2px solid #ffd700;
+}

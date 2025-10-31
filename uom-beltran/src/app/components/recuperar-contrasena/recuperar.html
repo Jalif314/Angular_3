@@ -1,0 +1,46 @@
+<!-- src/app/components/recuperar-contrasena/recuperar-contrasena.html -->
+<div class="recovery-container">
+  <div class="recovery-card">
+    <div class="icon">📧</div>
+    <h2>¿Olvidaste tu contraseña?</h2>
+    <p>Ingresa tu email y te enviaremos instrucciones para restablecerla.</p>
+
+    @if (!success) {
+      <form (ngSubmit)="onSubmit()" #f="ngForm">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            [(ngModel)]="email"
+            required
+            placeholder="tu@email.com"
+          />
+          @if (mensajeError) {
+            <div class="error">{{ mensajeError }}</div>
+          }
+        </div>
+
+        <button type="submit" [disabled]="!f.valid || loading" class="submit-btn">
+          @if (!loading) {
+            <span>Enviar instrucciones</span>
+          }
+          @if (loading) {
+            <span>Enviando...</span>
+          }
+        </button>
+      </form>
+    }
+
+    @if (success) {
+      <div class="success-message">
+        <div class="check">✅</div>
+        <p>¡Listo! Si existe una cuenta con ese email, recibirás un enlace para restablecer tu contraseña.</p>
+        <p>Redirigiendo al login...</p>
+      </div>
+    }
+
+    <a routerLink="/iniciar-sesion" class="back-link">← Volver al inicio</a>
+  </div>
+</div>

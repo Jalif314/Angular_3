@@ -1,0 +1,164 @@
+<div class="user-management-container">
+  <!-- Encabezado -->
+  <div class="header">
+    <h2>Gestión de Usuarios</h2>
+  </div>
+
+ <button type="button" class="boton-volver-adm" routerLink="/soy-adm">
+  <i class="fa fa-arrow-left"></i>
+  Volver
+</button>
+
+  <!-- Botón Nuevo Usuario (arriba a la izquierda) -->
+  <button class="btn-new-user" (click)="addUser()">
+    <i class="fa fa-plus"></i> Nuevo Usuario
+  </button>
+
+  <!-- Filtros por botones -->
+  <div class="role-filters">
+    <button
+      class="role-btn"
+      [class.active]="rolFilter === ''"
+      (click)="setRoleFilter('')"
+    >
+      Todos
+    </button>
+    <button
+      class="role-btn admin"
+      [class.active]="rolFilter === 'admin'"
+      (click)="setRoleFilter('admin')"
+    >
+      Admin
+    </button>
+    <button
+      class="role-btn alumno"
+      [class.active]="rolFilter === 'alumno'"
+      (click)="setRoleFilter('alumno')"
+    >
+      Alumno
+    </button>
+    <button
+      class="role-btn profesor"
+      [class.active]="rolFilter === 'profesor'"
+      (click)="setRoleFilter('profesor')"
+    >
+      Profesor
+    </button>
+    <button
+      class="role-btn terceros"
+      [class.active]="rolFilter === 'terceros'"
+      (click)="setRoleFilter('terceros')"
+    >
+      Terceros
+    </button>
+    <button
+      class="role-btn escaner"
+      [class.active]="rolFilter === 'qr'"
+      (click)="setRoleFilter('qr')"
+    >
+      Escaner
+    </button>
+  </div>
+
+  <!-- Tabla de usuarios -->
+  <div class="table-wrapper">
+    <table class="user-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Email</th>
+          <th>DNI</th>
+          <th>Rol</th>
+          <th>Editar</th>
+         
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of filteredUsers">
+          <td>{{ user.id }}</td>
+          <td>{{ user.nombre }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.dni }}</td>
+          <td>
+            <span class="role-badge {{ user.rol }}">{{ getRoleLabel(user.rol) }}</span>
+          </td>
+          
+          
+          <td class="actions">
+  <button 
+    class="btn-edit" 
+    (click)="editUser(user)" 
+    title="Editar usuario {{ user.nombre }}"
+    aria-label="Editar usuario {{ user.nombre }}"
+  >
+    <i class="fa fa-pencil-alt"></i> Editar
+  </button>
+  <button 
+    class="btn-delete" 
+    (click)="deleteUser(user.id)" 
+    title="Eliminar usuario {{ user.nombre }}"
+    aria-label="Eliminar usuario {{ user.nombre }}"
+  >
+    <i class="fa fa-trash-alt"></i> Eliminar
+  </button>
+</td>
+
+
+        </tr>
+        <tr *ngIf="filteredUsers.length === 0">
+          <td colspan="7" class="no-data">No se encontraron usuarios.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Botón Nuevo Usuario (abajo de la tabla, centrado y llamativo) -->
+  <div class="footer-actions">
+    <button class="btn-add-large" (click)="addUser()">
+      <i class="fa fa-plus-circle"></i> Agregar Nuevo Usuario
+    </button>
+  </div>
+
+  <!-- Modal de Alta de Usuario -->
+  <div class="modal" *ngIf="showAddModal">
+    <div class="modal-content">
+      <span class="close" (click)="closeAddModal()">&times;</span>
+      <h3>Agregar Nuevo Usuario</h3>
+      <form #addForm="ngForm" (ngSubmit)="saveNewUser(addForm.value)">
+        <div>
+          <label>Nombre:</label>
+          <input type="text" name="nombre" [(ngModel)]="newUser.nombre" required />
+        </div>
+        <div>
+          <label>Email:</label>
+          <input type="email" name="email" [(ngModel)]="newUser.email" required />
+        </div>
+        <div>
+          <label>DNI:</label>
+          <input type="text" name="dni" [(ngModel)]="newUser.dni" required />
+        </div>
+        <div>
+          <label>Rol:</label>
+          <select name="rol" [(ngModel)]="newUser.rol" required>
+            <option value="">Seleccionar...</option>
+            <option value="admin">Administración</option>
+            <option value="alumno">Alumno</option>
+            <option value="profesor">Profesor</option>
+            <option value="terceros">Terceros</option>
+            <option value="qr">Escáner</option>
+          </select>
+        </div>
+        <div>
+          <label>Contraseña:</label>
+          <input type="password" name="password" [(ngModel)]="newUser.password" required />
+        </div>
+       
+        <div class="form-buttons">
+          <button type="submit" class="btn-save">Guardar</button>
+          <button type="button" class="btn-cancel" (click)="closeAddModal()">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

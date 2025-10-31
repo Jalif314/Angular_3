@@ -1,0 +1,106 @@
+/* Estilo general del header */
+.scaner-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);
+  color: #fff;
+  padding: 15px 30px;
+  font-family: 'Poppins', sans-serif;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+
+.scaner-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.volver-btn {
+  background-color: #00d9ff;
+  color: #0f2027;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.volver-btn:hover {
+  background-color: #00a8e8;
+  transform: scale(1.05);
+}
+
+/* Fondo principal */
+.scaner-body {
+  height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top left, #00e5ff, #0072ff, #1e1e1e);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+/* Tarjeta central futurista */
+.scaner-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 40px 60px;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+  animation: fadeIn 1s ease;
+}
+
+.scaner-card h1 {
+  font-size: 2rem;
+  color: #00d9ff;
+  margin-bottom: 10px;
+}
+
+.scaner-card p {
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+/* Animación de carga tipo "puntos" */
+.loading-animation {
+  display: flex;
+  justify-content: center;
+  margin: 25px 0;
+}
+
+.circle {
+  width: 14px;
+  height: 14px;
+  margin: 0 6px;
+  background-color: #00d9ff;
+  border-radius: 50%;
+  animation: bounce 1.2s infinite ease-in-out;
+}
+
+.circle:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.circle:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Animaciones */
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.subtext {
+  font-size: 0.9rem;
+  color: #b2ebf2;
+  margin-top: 15px;
+}

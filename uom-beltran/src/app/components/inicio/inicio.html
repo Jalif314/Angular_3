@@ -1,0 +1,12 @@
+<app-carousel></app-carousel>
+<div class="row">
+  <div class="col" *ngFor="let noticia of noticias">
+    <app-noticias
+    [titulo]="noticia.titulo"
+    [desc]="noticia.desc"
+    [img]="noticia.img"
+    [fecha]="noticia.fecha"></app-noticias>
+  </div>
+</div>
+
+ <app-footer></app-footer>

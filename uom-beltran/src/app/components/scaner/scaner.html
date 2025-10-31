@@ -1,0 +1,44 @@
+
+<!-- Contenedor general de toda la pantalla -->
+<div class="contenedor-principal">
+
+  <!-- Encabezado superior -->
+  <header class="encabezado">
+    <!-- Sección izquierda con logo e información del instituto -->
+    <div class="logo">
+      <img src="assets/logo.png" alt="Logo Instituto">
+      <div class="texto-logo">
+        <h1>INSTITUTO TECNOLÓGICO BELTRÁN</h1>
+        <p>Centro de Tecnología e Innovación</p>
+      </div>
+    </div>
+
+    <!-- Barra de búsqueda en el centro -->
+    <div class="busqueda">
+      <input type="text" placeholder="Buscar...">
+     
+    </div>
+
+    <!-- Perfil del usuario en la derecha -->
+    <div class="usuario">
+      <img src="assets/user.jpg" alt="Foto usuario">
+      <span>Juan Pérez</span>
+    </div>
+  </header>
+
+<div class="scaner-content">
+  <div class="scaner-box">
+    <h2>Escanear QR</h2>
+    <p>Coloca el código QR frente a la cámara para continuar.</p>
+    <div class="qr-placeholder">
+      <!-- Aquí puedes poner un icono o imagen de QR -->
+      <span>📷</span>
+    </div>
+    <button class="scan-btn" routerLink="/qr">Iniciar escaneo</button>
+  </div>
+</div>
+
+ <button class="boton-volver" routerLink="/inicio">
+  <i class="fa fa-arrow-left"></i>
+     Salir
+</button>
