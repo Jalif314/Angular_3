@@ -1,0 +1,46 @@
+
+
+
+
+<<EOL
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+
+# Angular / TypeScript
+/dist
+/tmp
+/out-tsc
+/bazel-out
+/.angular/cache
+.sass-cache/
+coverage/
+libpeerconnection.log
+testem.log
+typings/
+
+# IDEs
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# System
+.DS_Store
+Thumbs.db
+
+# Base de datos (opcional: si NO quieres subir el SQL)
+# instituto_beltran.sql
+EOL
+# Elimina todo del staging (sin borrar archivos del disco)
+git rm -r --cached .
+
+# Vuelve a agregar respetando .gitignore
+git add .
+
+# Verifica que node_modules NO esté listado
+git status
