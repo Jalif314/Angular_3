@@ -103,7 +103,13 @@ exports.updateUser = (req, res) => {
       if (result.affectedRows === 0) {
         return res.status(404).json({ message: 'Usuario no encontrado' });
       }
-      return res.status(200).json({ message: 'Usuario actualizado correctamente' });
+      return res.status(200).json({
+        id: parseInt(id),
+        nombre,
+        email,
+        dni,
+        rol
+      });
     });
   });
 };

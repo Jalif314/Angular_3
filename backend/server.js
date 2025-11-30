@@ -2,7 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const dotenv = require('dotenv');
 
-// ✅ Importar TODAS las rutas UNA SOLA VEZ, al inicio
+//  Importar TODAS las rutas UNA SOLA VEZ, al inicio
 const authRoutes = require('./authRoutes');
 const userRoutes = require('./userRoutes');
 const materiaRoutes = require('./materiaRoutes');

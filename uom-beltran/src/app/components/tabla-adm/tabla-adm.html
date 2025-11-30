@@ -4,10 +4,10 @@
     <h2>Gestión de Usuarios</h2>
   </div>
 
- <button type="button" class="boton-volver-adm" routerLink="/soy-adm">
-  <i class="fa fa-arrow-left"></i>
-  Volver
-</button>
+  <button type="button" class="boton-volver-adm" routerLink="/soy-adm">
+    <i class="fa fa-arrow-left"></i>
+    Volver
+  </button>
 
   <!-- Botón Nuevo Usuario (arriba a la izquierda) -->
   <button class="btn-new-user" (click)="addUser()">
@@ -68,10 +68,9 @@
           <th>ID</th>
           <th>Nombre</th>
           <th>Email</th>
-          <th>DNI</th>
+          <th>{{ rolFilter === 'qr' ? 'Contraseña' : 'DNI' }}</th>
           <th>Rol</th>
           <th>Editar</th>
-         
         </tr>
       </thead>
       <tbody>
@@ -83,31 +82,25 @@
           <td>
             <span class="role-badge {{ user.rol }}">{{ getRoleLabel(user.rol) }}</span>
           </td>
-          
-          
           <td class="actions">
-  <button 
-    class="btn-edit" 
-    (click)="editUser(user)" 
-    title="Editar usuario {{ user.nombre }}"
-    aria-label="Editar usuario {{ user.nombre }}"
-  >
-    <i class="fa fa-pencil-alt"></i> Editar
-  </button>
-  <button 
-    class="btn-delete" 
-    (click)="deleteUser(user.id)" 
-    title="Eliminar usuario {{ user.nombre }}"
-    aria-label="Eliminar usuario {{ user.nombre }}"
-  >
-    <i class="fa fa-trash-alt"></i> Eliminar
-  </button>
-</td>
-
-
+            <button 
+              class="btn-edit" 
+              (click)="editUser(user)"
+              title="Editar usuario {{ user.nombre }}"
+            >
+              <i class="fa fa-pencil-alt"></i> Editar
+            </button>
+            <button 
+              class="btn-delete" 
+              (click)="deleteUser(user.id)"
+              title="Eliminar usuario {{ user.nombre }}"
+            >
+              <i class="fa fa-trash-alt"></i> Eliminar
+            </button>
+          </td>
         </tr>
         <tr *ngIf="filteredUsers.length === 0">
-          <td colspan="7" class="no-data">No se encontraron usuarios.</td>
+          <td colspan="6" class="no-data">No se encontraron usuarios.</td>
         </tr>
       </tbody>
     </table>
@@ -120,24 +113,38 @@
     </button>
   </div>
 
-  <!-- Modal de Alta de Usuario -->
+  <!-- MODAL MEJORADO: DNI OCULTO PARA ESCÁNER -->
   <div class="modal" *ngIf="showAddModal">
     <div class="modal-content">
       <span class="close" (click)="closeAddModal()">&times;</span>
-      <h3>Agregar Nuevo Usuario</h3>
+      <h3>{{ editingUser ? 'Editar Usuario' : 'Agregar Nuevo Usuario' }}</h3>
       <form #addForm="ngForm" (ngSubmit)="saveNewUser(addForm.value)">
+        
+        <!-- Nombre -->
         <div>
           <label>Nombre:</label>
           <input type="text" name="nombre" [(ngModel)]="newUser.nombre" required />
         </div>
+
+        <!-- Email -->
         <div>
           <label>Email:</label>
           <input type="email" name="email" [(ngModel)]="newUser.email" required />
         </div>
-        <div>
+
+        <!-- DNI - Solo si el rol NO es 'qr' -->
+        <div *ngIf="newUser.rol !== 'qr'">
           <label>DNI:</label>
           <input type="text" name="dni" [(ngModel)]="newUser.dni" required />
         </div>
+
+        <!-- Contraseña - Solo si el rol ES 'qr' -->
+        <div *ngIf="newUser.rol === 'qr'">
+          <label>Contraseña:</label>
+          <input type="password" name="password" [(ngModel)]="newUser.password" required />
+        </div>
+
+        <!-- Rol -->
         <div>
           <label>Rol:</label>
           <select name="rol" [(ngModel)]="newUser.rol" required>
@@ -149,11 +156,8 @@
             <option value="qr">Escáner</option>
           </select>
         </div>
-        <div>
-          <label>Contraseña:</label>
-          <input type="password" name="password" [(ngModel)]="newUser.password" required />
-        </div>
-       
+
+        <!-- Botones -->
         <div class="form-buttons">
           <button type="submit" class="btn-save">Guardar</button>
           <button type="button" class="btn-cancel" (click)="closeAddModal()">Cancelar</button>

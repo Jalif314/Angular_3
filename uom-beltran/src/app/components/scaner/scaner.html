@@ -1,44 +1,47 @@
+<div class="scanner-container">
+  <h2>Escáner de Asistencia</h2>
+  <p>Coloca tu código QR frente a la cámara para registrar tu entrada o salida.</p>
 
-<!-- Contenedor general de toda la pantalla -->
-<div class="contenedor-principal">
+  <!-- Mensaje si no hay permiso -->
+  <div *ngIf="!hasPermission && !scanning && !scanMessage" class="no-permission">
+    <mat-card class="error">
+      <mat-card-content>
+        <p>No se puede acceder a la cámara. Por favor, permite el uso de la cámara para continuar.</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-raised-button color="primary" (click)="requestCameraPermission()">
+          <mat-icon>videocam</mat-icon>
+          Permitir acceso a la cámara
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
 
-  <!-- Encabezado superior -->
-  <header class="encabezado">
-    <!-- Sección izquierda con logo e información del instituto -->
-    <div class="logo">
-      <img src="assets/logo.png" alt="Logo Instituto">
-      <div class="texto-logo">
-        <h1>INSTITUTO TECNOLÓGICO BELTRÁN</h1>
-        <p>Centro de Tecnología e Innovación</p>
-      </div>
-    </div>
+  <!-- Botón para iniciar -->
+  <div *ngIf="hasPermission && !scanning && !scanMessage" class="start-section">
+    <button mat-raised-button color="primary" (click)="startScanning()" [disabled]="!currentDevice">
+      <mat-icon>qr_code_scanner</mat-icon>
+      Iniciar escaneo
+    </button>
+  </div>
 
-    <!-- Barra de búsqueda en el centro -->
-    <div class="busqueda">
-      <input type="text" placeholder="Buscar...">
-     
-    </div>
+  <!-- Vista del escáner -->
+  <div *ngIf="scanning" class="scanner-view">
+    <zxing-scanner
+      [device]="currentDevice || undefined"
+      (scanSuccess)="onCodeScanned($event)">
+    </zxing-scanner>
+  </div>
 
-    <!-- Perfil del usuario en la derecha -->
-    <div class="usuario">
-      <img src="assets/user.jpg" alt="Foto usuario">
-      <span>Juan Pérez</span>
-    </div>
-  </header>
-
-<div class="scaner-content">
-  <div class="scaner-box">
-    <h2>Escanear QR</h2>
-    <p>Coloca el código QR frente a la cámara para continuar.</p>
-    <div class="qr-placeholder">
-      <!-- Aquí puedes poner un icono o imagen de QR -->
-      <span>📷</span>
-    </div>
-    <button class="scan-btn" routerLink="/qr">Iniciar escaneo</button>
+  <!-- Resultado -->
+  <div *ngIf="scanMessage" class="result-section">
+    <mat-card [class.success]="messageType === 'success'" [class.error]="messageType === 'error'">
+      <mat-card-content>
+        <p>{{ scanMessage }}</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-button (click)="resetScan()">Escanear otro QR</button>
+      </mat-card-actions>
+    </mat-card>
   </div>
 </div>
-
- <button class="boton-volver" routerLink="/inicio">
-  <i class="fa fa-arrow-left"></i>
-     Salir
-</button>

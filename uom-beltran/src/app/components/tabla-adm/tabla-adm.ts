@@ -1,11 +1,8 @@
-// src/app/components/tabla-adm/tabla-adm.component.ts
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { UserService, User } from '../../services/user.service';
-import { AuthService } from '../../services/auth.service';
 import { RouterModule } from '@angular/router'; 
-
 
 @Component({
   selector: 'app-tabla-adm',
@@ -19,24 +16,23 @@ export class TablaAdmComponent {
   filteredUsers: User[] = [];
   rolFilter: string = '';
   showAddModal = false;
+  editingUser: User | null = null;
+
   newUser = {
     nombre: '',
     email: '',
     dni: '',
     rol: '',
     password: '',
-   
   };
 
-  constructor(
-   
-    private userService: UserService) {
+  constructor(private userService: UserService) {
     this.loadUsers();
   }
 
   loadUsers(): void {
     this.userService.getAllUsers().subscribe({
-      next: (data: User[]) => { //  Corregido: "data" en lugar de "User[]"
+      next: (data: User[]) => {
         this.users = data;
         this.applyFilter();
       },
@@ -73,58 +69,83 @@ export class TablaAdmComponent {
 
   addUser(): void {
     this.showAddModal = true;
+    this.editingUser = null;
     this.newUser = {
       nombre: '',
       email: '',
       dni: '',
       rol: '',
       password: '',
-   
+    };
+  }
+
+  editUser(user: User): void {
+    this.showAddModal = true;
+    this.editingUser = user;
+    this.newUser = {
+      nombre: user.nombre,
+      email: user.email,
+      dni: user.dni,
+      rol: user.rol,
+      password: '',
     };
   }
 
   closeAddModal(): void {
     this.showAddModal = false;
+    this.editingUser = null;
   }
 
   saveNewUser(form: any): void {
-    const userData = {
-      nombre: form.nombre,
-      email: form.email,
-      dni: form.dni,
-      rol: form.rol,
-      password: '',
-   
-    };
+    if (this.editingUser) {
+      // Modo EDICIÓN: no incluimos password
+      const userData = {
+        nombre: form.nombre,
+        email: form.email,
+        dni: form.dni,
+        rol: form.rol
+      };
 
-    this.userService.createUser(userData).subscribe({
-      next: (newUser: User) => {
-        this.users.push(newUser);
-        this.applyFilter();
-        this.closeAddModal();
-        alert('Usuario creado correctamente');
-      },
-      error: (err: any) => {
-        console.error('Error al crear usuario:', err);
-        alert('No se pudo crear el usuario.');
-      }
-    });
+      this.userService.updateUser(this.editingUser.id, userData).subscribe({
+        next: (updatedUser: User) => {
+          const index = this.users.findIndex(u => u.id === this.editingUser!.id);
+          if (index !== -1) {
+            this.users[index] = updatedUser;
+            this.applyFilter();
+          }
+          this.closeAddModal();
+          alert('Usuario actualizado correctamente');
+        },
+        error: (err: any) => {
+          console.error('Error al actualizar usuario:', err);
+          alert('No se pudo actualizar el usuario.');
+        }
+      });
+    } else {
+      // Modo CREACIÓN: incluimos password
+      const userData = {
+        nombre: form.nombre,
+        email: form.email,
+        dni: form.dni,
+        rol: form.rol,
+        password: form.password
+      };
+
+      this.userService.createUser(userData).subscribe({
+        next: (newUser: User) => {
+          this.users.push(newUser);
+          this.applyFilter();
+          this.closeAddModal();
+          alert('Usuario creado correctamente');
+        },
+        error: (err: any) => {
+          console.error('Error al crear usuario:', err);
+          alert('No se pudo crear el usuario.');
+        }
+      });
+    }
   }
-
-  editUser(user: User): void {
-  // Llenar el objeto newUser con los datos del usuario a editar
-  this.newUser = {
-    nombre: user.nombre,
-    email: user.email,
-    dni: user.dni,
-    rol: user.rol,
-    password: '',
-   
-  };
-
-  // Mostrar el modal
-  this.showAddModal = true;
-}
+  
 
   deleteUser(id: number | undefined): void {
     if (id == null) return;

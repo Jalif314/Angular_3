@@ -1,61 +1,91 @@
 {
-  "hash": "4dba23f2",
-  "configHash": "1af86df6",
-  "lockfileHash": "df3df369",
-  "browserHash": "afbe74a8",
+  "hash": "4ddb767b",
+  "configHash": "ff411572",
+  "lockfileHash": "acc4739f",
+  "browserHash": "b2d39d8a",
   "optimized": {
+    "@angular/cdk/bidi": {
+      "src": "../../../../../../../node_modules/@angular/cdk/fesm2022/bidi.mjs",
+      "file": "@angular_cdk_bidi.js",
+      "fileHash": "ea69f487",
+      "needsInterop": false
+    },
     "@angular/common": {
       "src": "../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
       "file": "@angular_common.js",
-      "fileHash": "86b5cf02",
+      "fileHash": "4a5f55fe",
       "needsInterop": false
     },
     "@angular/common/http": {
       "src": "../../../../../../node_modules/@angular/common/fesm2022/http.mjs",
       "file": "@angular_common_http.js",
-      "fileHash": "dbb75f4d",
+      "fileHash": "85fd4c5b",
       "needsInterop": false
     },
     "@angular/core": {
       "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
       "file": "@angular_core.js",
-      "fileHash": "562d4a74",
+      "fileHash": "97ad0faa",
       "needsInterop": false
     },
     "@angular/forms": {
       "src": "../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
       "file": "@angular_forms.js",
-      "fileHash": "7bcfa273",
+      "fileHash": "4bce8791",
+      "needsInterop": false
+    },
+    "@angular/material/button": {
+      "src": "../../../../../../../node_modules/@angular/material/fesm2022/button.mjs",
+      "file": "@angular_material_button.js",
+      "fileHash": "8f0c0cac",
+      "needsInterop": false
+    },
+    "@angular/material/card": {
+      "src": "../../../../../../../node_modules/@angular/material/fesm2022/card.mjs",
+      "file": "@angular_material_card.js",
+      "fileHash": "607ce3cc",
+      "needsInterop": false
+    },
+    "@angular/material/icon": {
+      "src": "../../../../../../../node_modules/@angular/material/fesm2022/icon.mjs",
+      "file": "@angular_material_icon.js",
+      "fileHash": "a46f4f70",
       "needsInterop": false
     },
     "@angular/platform-browser": {
       "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
       "file": "@angular_platform-browser.js",
-      "fileHash": "8b7db144",
+      "fileHash": "3c2e9fb2",
       "needsInterop": false
     },
     "@angular/router": {
       "src": "../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
       "file": "@angular_router.js",
-      "fileHash": "42560b51",
+      "fileHash": "039ecd55",
+      "needsInterop": false
+    },
+    "@zxing/ngx-scanner": {
+      "src": "../../../../../../node_modules/@zxing/ngx-scanner/fesm2022/zxing-ngx-scanner.mjs",
+      "file": "@zxing_ngx-scanner.js",
+      "fileHash": "7e889b05",
       "needsInterop": false
     },
     "angularx-qrcode": {
       "src": "../../../../../../node_modules/angularx-qrcode/fesm2022/angularx-qrcode.mjs",
       "file": "angularx-qrcode.js",
-      "fileHash": "7dec6cde",
+      "fileHash": "8bc55a20",
       "needsInterop": false
     },
     "rxjs": {
       "src": "../../../../../../node_modules/rxjs/dist/esm5/index.js",
       "file": "rxjs.js",
-      "fileHash": "2934a626",
+      "fileHash": "444ad034",
       "needsInterop": false
     },
     "zone.js": {
       "src": "../../../../../../node_modules/zone.js/fesm2015/zone.js",
       "file": "zone__js.js",
-      "fileHash": "10747ebc",
+      "fileHash": "0b43c4bb",
       "needsInterop": true
     }
   },
@@ -65,6 +95,9 @@
     },
     "chunk-MGA7PTSA": {
       "file": "chunk-MGA7PTSA.js"
+    },
+    "chunk-7DCAKR5U": {
+      "file": "chunk-7DCAKR5U.js"
     },
     "chunk-VQHVHA3U": {
       "file": "chunk-VQHVHA3U.js"
@@ -77,6 +110,12 @@
     },
     "chunk-RSS3ODKE": {
       "file": "chunk-RSS3ODKE.js"
+    },
+    "chunk-LE5MYCZD": {
+      "file": "chunk-LE5MYCZD.js"
+    },
+    "chunk-GKRXTJ7A": {
+      "file": "chunk-GKRXTJ7A.js"
     },
     "chunk-TXDUYLVM": {
       "file": "chunk-TXDUYLVM.js"

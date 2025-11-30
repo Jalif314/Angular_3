@@ -1,22 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-
-// Interfaces
-export interface Materia {
-  id: number;
-  nombre: string;
-  carrera_id: number;
-  turno_id: number;
-  anio: number; 
-}
-
-export interface Turno {
-  id: number;
-  nombre: string;
-}
+import { MateriaService, Materia } from '../../services/materia.service';
+import { TurnoService, Turno } from '../../services/turno.service';
 
 @Component({
   selector: 'app-institucional',
@@ -29,7 +16,7 @@ export class InstitucionalComponent implements OnInit {
   materias: Materia[] = [];
   turnos: Turno[] = [];
 
-  // 🔹 Nueva propiedad para el filtro
+  // Filtro por año
   anioFilter: number | null = null;
 
   // Modal de materia
@@ -51,7 +38,10 @@ export class InstitucionalComponent implements OnInit {
     nombre: ''
   };
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private materiaService: MateriaService,
+    private turnoService: TurnoService
+  ) {}
 
   ngOnInit(): void {
     this.loadMaterias();
@@ -59,16 +49,26 @@ export class InstitucionalComponent implements OnInit {
   }
 
   loadMaterias(): void {
-    this.http.get<Materia[]>('http://localhost:3000/api/materias').subscribe({
-      next: (data) => this.materias = data,
-      error: (err) => console.error('Error al cargar materias:', err)
+    this.materiaService.getAllMaterias().subscribe({
+      next: (data) => {
+        this.materias = data;
+      },
+      error: (err) => {
+        console.error('Error al cargar materias:', err);
+        alert('No se pudieron cargar las materias.');
+      }
     });
   }
 
   loadTurnos(): void {
-    this.http.get<Turno[]>('http://localhost:3000/api/turnos').subscribe({
-      next: (data) => this.turnos = data,
-      error: (err) => console.error('Error al cargar turnos:', err)
+    this.turnoService.getAllTurnos().subscribe({
+      next: (data) => {
+        this.turnos = data;
+      },
+      error: (err) => {
+        console.error('Error al cargar turnos:', err);
+        alert('No se pudieron cargar los turnos.');
+      }
     });
   }
 
@@ -86,32 +86,55 @@ export class InstitucionalComponent implements OnInit {
 
   saveMateria(): void {
     if (this.editingMateria) {
-      this.http.put<Materia>(`http://localhost:3000/api/materias/${this.newMateria.id}`, this.newMateria)
-        .subscribe({
-          next: (updatedMateria) => {
-            const index = this.materias.findIndex(m => m.id === updatedMateria.id);
-            if (index !== -1) this.materias[index] = updatedMateria;
-            this.closeMateriaModal();
-          },
-          error: (err) => console.error('Error al actualizar materia:', err)
-        });
+      const materiaData = {
+        nombre: this.newMateria.nombre,
+        carrera_id: this.newMateria.carrera_id,
+        turno_id: this.newMateria.turno_id,
+        anio: this.newMateria.anio
+      };
+      this.materiaService.updateMateria(this.newMateria.id, materiaData).subscribe({
+        next: (updatedMateria) => {
+          const index = this.materias.findIndex(m => m.id === updatedMateria.id);
+          if (index !== -1) this.materias[index] = updatedMateria;
+          this.closeMateriaModal();
+          alert('Materia actualizada correctamente');
+        },
+        error: (err) => {
+          console.error('Error al actualizar materia:', err);
+          alert('No se pudo actualizar la materia.');
+        }
+      });
     } else {
-      this.http.post<Materia>('http://localhost:3000/api/materias', this.newMateria)
-        .subscribe({
-          next: (newMateria) => {
-            this.materias.push(newMateria);
-            this.closeMateriaModal();
-          },
-          error: (err) => console.error('Error al crear materia:', err)
-        });
+      const materiaData = {
+        nombre: this.newMateria.nombre,
+        carrera_id: this.newMateria.carrera_id,
+        turno_id: this.newMateria.turno_id,
+        anio: this.newMateria.anio
+      };
+      this.materiaService.createMateria(materiaData).subscribe({
+        next: (newMateria) => {
+          this.materias.push(newMateria);
+          this.closeMateriaModal();
+          alert('Materia creada correctamente');
+        },
+        error: (err) => {
+          console.error('Error al crear materia:', err);
+          alert('No se pudo crear la materia.');
+        }
+      });
     }
   }
 
   deleteMateria(id: number): void {
     if (confirm('¿Seguro que deseas eliminar esta materia?')) {
-      this.http.delete(`http://localhost:3000/api/materias/${id}`).subscribe({
-        next: () => this.materias = this.materias.filter(m => m.id !== id),
-        error: (err) => console.error('Error al eliminar materia:', err)
+      this.materiaService.deleteMateria(id).subscribe({
+        next: () => {
+          this.materias = this.materias.filter(m => m.id !== id);
+        },
+        error: (err) => {
+          console.error('Error al eliminar materia:', err);
+          alert('No se pudo eliminar la materia.');
+        }
       });
     }
   }
@@ -134,32 +157,43 @@ export class InstitucionalComponent implements OnInit {
 
   saveTurno(): void {
     if (this.editingTurno) {
-      this.http.put<Turno>(`http://localhost:3000/api/turnos/${this.newTurno.id}`, this.newTurno)
-        .subscribe({
-          next: (updatedTurno) => {
-            const index = this.turnos.findIndex(t => t.id === updatedTurno.id);
-            if (index !== -1) this.turnos[index] = updatedTurno;
-            this.closeTurnoModal();
-          },
-          error: (err) => console.error('Error al actualizar turno:', err)
-        });
+      this.turnoService.updateTurno(this.newTurno.id, { nombre: this.newTurno.nombre }).subscribe({
+        next: (updatedTurno) => {
+          const index = this.turnos.findIndex(t => t.id === updatedTurno.id);
+          if (index !== -1) this.turnos[index] = updatedTurno;
+          this.closeTurnoModal();
+          alert('Turno actualizado correctamente');
+        },
+        error: (err) => {
+          console.error('Error al actualizar turno:', err);
+          alert('No se pudo actualizar el turno.');
+        }
+      });
     } else {
-      this.http.post<Turno>('http://localhost:3000/api/turnos', this.newTurno)
-        .subscribe({
-          next: (newTurno) => {
-            this.turnos.push(newTurno);
-            this.closeTurnoModal();
-          },
-          error: (err) => console.error('Error al crear turno:', err)
-        });
+      this.turnoService.createTurno({ nombre: this.newTurno.nombre }).subscribe({
+        next: (newTurno) => {
+          this.turnos.push(newTurno);
+          this.closeTurnoModal();
+          alert('Turno creado correctamente');
+        },
+        error: (err) => {
+          console.error('Error al crear turno:', err);
+          alert('No se pudo crear el turno.');
+        }
+      });
     }
   }
 
   deleteTurno(id: number): void {
     if (confirm('¿Seguro que deseas eliminar este turno?')) {
-      this.http.delete(`http://localhost:3000/api/turnos/${id}`).subscribe({
-        next: () => this.turnos = this.turnos.filter(t => t.id !== id),
-        error: (err) => console.error('Error al eliminar turno:', err)
+      this.turnoService.deleteTurno(id).subscribe({
+        next: () => {
+          this.turnos = this.turnos.filter(t => t.id !== id);
+        },
+        error: (err) => {
+          console.error('Error al eliminar turno:', err);
+          alert('No se pudo eliminar el turno.');
+        }
       });
     }
   }
@@ -168,7 +202,7 @@ export class InstitucionalComponent implements OnInit {
     this.showTurnoModal = false;
   }
 
-  // 🔹 NUEVOS MÉTODOS Y GETTERS 👇
+  // Filtros
   setAnioFilter(anio: number | null): void {
     this.anioFilter = anio;
   }

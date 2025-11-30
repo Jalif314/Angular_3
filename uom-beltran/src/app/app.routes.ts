@@ -9,7 +9,7 @@ export const routes: Routes = [
   },
   {
     path: 'escaner',
-    loadComponent: () => import('./components/scaner/scaner').then(m => m.Scaner)
+    loadComponent: () => import('./components/scaner/scaner').then(m => m.QrScannerComponent)
   },
   {
     path: 'soy-adm',
@@ -53,5 +53,6 @@ export const routes: Routes = [
     path: 'contacto',
     loadComponent: () => import('./components/contacto/contacto').then(m => m.Contacto)
   },
+  
   { path: '**', redirectTo: '' }
 ];

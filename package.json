@@ -1,5 +1,8 @@
 {
   "dependencies": {
+    "@angular/cdk": "^20.2.13",
+    "@angular/material": "^20.2.13",
+    "@zxing/ngx-scanner": "^20.0.0",
     "angularx-qrcode": "^20.0.0"
   }
 }

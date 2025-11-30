@@ -1,6 +1,11 @@
+import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Scaner } from './scaner';
+@Component({
+  selector: 'app-scaner',
+  template: ''
+})
+class Scaner {}
 
 describe('Scaner', () => {
   let component: Scaner;

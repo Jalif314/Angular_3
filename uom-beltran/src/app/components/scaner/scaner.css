@@ -1,184 +1,45 @@
-.contenedor-principal {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  background-color: #efefef;
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-/* ----- ENCABEZADO SUPERIOR ----- */
-.encabezado {
-  background: linear-gradient(135deg, #4b6cb7, #182848 100%);
-  color: white;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 25px;
-}
-
-
-/* Zona del logo y texto institucional */
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.logo img {
-  height: 60px;          /* Tamaño más visible y proporcionado */
-  object-fit: contain;   /* Evita deformaciones */
-  background-color: white; /* (opcional) para mantener el fondo blanco */
-  border-radius: 4px;    /* (opcional) bordes suaves */
-}
-
-
-
-.texto-logo h1 {
-  font-size: 16px;
-  margin: 0;
-}
-
-.texto-logo p {
-  font-size: 12px;
-  margin: 0;
-  opacity: 0.8;
-}
-
-/* Barra de búsqueda */
-.busqueda {
-  display: flex;
-  align-items: center;
-}
-
-.busqueda input {
-  border-radius: 25px;
-  border: none;
-  padding: 8px 15px;
-  outline: none;
-}
-/* Perfil del usuario */
-.usuario {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.usuario img {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 2px solid white;
-}
-
-
-.volver-btn {
-  background: linear-gradient(135deg, #1049ce, #0443c0 100%);
-  color: #fff;
-  border: none;
-  border-radius: 24px;
-  padding: 10px 32px;
-  font-size: 1.1rem;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background 0.3s;
-}
-
-.volver-btn:hover {
-  background: linear-gradient(90deg, #492ee6 60%, #435dec 100%);
-}
-
-.scaner-content {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 60vh;
-  background: #fff;
-}
-
-.scaner-box {
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 4px 24px rgba(0,0,0,0.12);
-  padding: 40px 32px;
+.scanner-container {
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
   text-align: center;
-  max-width: 350px;
+  font-family: Roboto, sans-serif;
+}
+
+.scanner-view {
+  margin: 20px 0;
   width: 100%;
+  height: 400px;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
 }
 
-.scaner-box h2 {
-  color: #0077a6;
+.scanner-view zxing-scanner {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+mat-card.success {
+  border-left: 4px solid #4caf50;
+}
+
+mat-card.error {
+  border-left: 4px solid #f44336;
+}
+
+.no-permission, .start-section, .result-section {
+  margin-top: 20px;
+}
+
+h2 {
   margin-bottom: 16px;
+  color: #333;
 }
 
-.qr-placeholder {
-  width: 120px;
-  height: 120px;
-  margin: 24px auto;
-  background: #e6f2fa;
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 3rem;
-  color: #0077a6;
-}
-
-
-.scan-btn {
-  background: linear-gradient(135deg, #3498db, #2980b9);
-  color: white;
-  border: none;
-  padding: 1rem 2rem;
-  border-radius: 12px;
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 1.1rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  transition: transform 0.2s, box-shadow 0.2s;
-  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
-}
-
-.scan-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(52, 152, 219, 0.5);
-}
-
-.scan-btn i {
-  font-size: 1.2rem;
-}
-
-
-/* Botón circular de volver (abajo a la derecha) */
-.boton-volver {
-  position: fixed;
-  bottom: 25px;
-  right: 25px;
-  width: 44px;           
-  height: 44px;         
-  border-radius: 50%;   
-  background: linear-gradient(135deg, #4b6cb7, #183d48);
-  border: none;          /* ← más limpio sin borde negro */
-  box-shadow: 0 4px 12px rgba(24, 40, 72, 0.4);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.25s ease;
-  z-index: 1000;
-  color: white;
-}
-
-.boton-volver i {
-  color: white;
-  font-size: 20px;       /* ← ícono más visible */
-}
-
-.boton-volver:hover {
-  transform: scale(1.1) translateY(-2px);
-  box-shadow: 0 6px 16px rgba(24, 40, 72, 0.5);
-}
-
-.boton-volver:active {
-  transform: scale(1) translateY(0);
+p {
+  color: #666;
+  margin-bottom: 24px;
 }
